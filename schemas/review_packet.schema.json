@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualopenfoam.local/schemas/review_packet.schema.json",
+  "title": "VisualOpenFOAM review packet",
+  "type": "object",
+  "required": ["schema_version", "status", "source_manifests", "artifacts", "scientific_warnings", "checksums", "inspection_instructions"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "status": {"enum": ["complete", "partial", "blocked"]},
+    "source_manifests": {"type": "array", "items": {"type": "string"}},
+    "artifacts": {"type": "array", "items": {"type": "object"}},
+    "scientific_warnings": {"type": "array", "items": {"type": "string"}},
+    "checksums": {"type": "array", "items": {"type": "object"}},
+    "inspection_instructions": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

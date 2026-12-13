@@ -1,0 +1,22 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "hand_authored_synthetic_metadata",
+  "physical_evidence": false,
+  "input_kind": "manifest",
+  "canonical_read_only": true,
+  "phase_model": "two_phase",
+  "source_units": "m",
+  "coordinate_system": "right_handed_z_up",
+  "times": ["0", "0.001"],
+  "fields": [
+    {"name": "alpha.phase", "kind": "scalar", "meaning": "liquid_volume_fraction", "dimensions": "dimensionless"},
+    {"name": "U", "kind": "vector", "meaning": "mixture_velocity", "dimensions": "length/time"}
+  ],
+  "provenance": {
+    "generator": "hand-authored",
+    "author": "Fermín Franco Medrano",
+    "source_case": null,
+    "license": "MIT",
+    "notes": "Metadata-only fixture; not produced by OpenFOAM or any solver."
+  }
+}

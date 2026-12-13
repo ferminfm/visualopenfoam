@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualopenfoam.local/schemas/field_plan.schema.json",
+  "title": "VisualOpenFOAM field-product plan",
+  "type": "object",
+  "required": ["schema_version", "dry_run", "native_times", "products", "scientific_semantics", "output_root"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "dry_run": {"type": "boolean"},
+    "native_times": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_fields", "calculation", "public_label", "limitations"],
+        "properties": {
+          "id": {"type": "string"},
+          "source_fields": {"type": "array", "items": {"type": "string"}},
+          "calculation": {"type": "string"},
+          "public_label": {"type": "string"},
+          "limitations": {"type": "array", "items": {"type": "string"}}
+        },
+        "additionalProperties": true
+      }
+    },
+    "scientific_semantics": {"type": "object"},
+    "output_root": {"type": "string"}
+  },
+  "additionalProperties": true
+}

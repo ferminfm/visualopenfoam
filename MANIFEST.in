@@ -1,0 +1,8 @@
+include contracts/*.json
+recursive-include docs *.md
+include examples/README.md
+include examples/synthetic/README.md
+include examples/synthetic/make_example.py
+include examples/synthetic/minimal_case_manifest.json
+include scripts/validate_contracts.py
+include tests/__init__.py

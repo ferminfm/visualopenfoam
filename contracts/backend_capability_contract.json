@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1.0",
+  "status_values": ["available", "unavailable", "unverified", "blocked"],
+  "detection_is_read_only": true,
+  "selection_policy": "Select only a user-requested or manifest-compatible validated backend; never silently change scientific semantics.",
+  "adapters": [
+    {
+      "id": "exported_vtk",
+      "input_types": ["vtk", "vtu", "vtp", "pvd"],
+      "role": "Read already exported artifacts.",
+      "priority": 1,
+      "execution_boundary": "No OpenFOAM command is launched."
+    },
+    {
+      "id": "pvpython",
+      "input_types": ["openfoam_case", "vtk", "vtu", "vtp", "pvd"],
+      "role": "Use a validated ParaView Python reader in a separate process.",
+      "priority": 2,
+      "execution_boundary": "Exact argv, timeout, versions, and redacted logs are recorded."
+    },
+    {
+      "id": "pyvista_vtk",
+      "input_types": ["openfoam_case", "vtk", "vtu", "vtp", "pvd"],
+      "role": "Use installed Python VTK/PyVista readers.",
+      "priority": 3,
+      "execution_boundary": "Backend version and reader configuration are recorded."
+    },
+    {
+      "id": "openfoam_utilities",
+      "input_types": ["openfoam_case"],
+      "role": "Optional export/post-processing route only.",
+      "priority": 4,
+      "execution_boundary": "Disabled by default; explicit opt-in and a declared scratch copy are required. Canonical cases remain read-only. Solver executables are forbidden."
+    }
+  ],
+  "doctor_fields": [
+    "id",
+    "status",
+    "executable_or_module",
+    "resolved_version",
+    "supported_input_types",
+    "missing_requirement",
+    "evidence",
+    "limitations"
+  ],
+  "forbidden": [
+    "dependency installation",
+    "credential prompt",
+    "solver execution",
+    "canonical case mutation",
+    "implicit data export",
+    "backend substitution without a reported plan change"
+  ]
+}

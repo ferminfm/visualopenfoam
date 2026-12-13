@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualopenfoam.local/schemas/backend_capability.schema.json",
+  "title": "VisualOpenFOAM backend capability",
+  "type": "object",
+  "required": ["schema_version", "id", "status", "supported_input_types", "evidence", "limitations"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "id": {"type": "string"},
+    "status": {"enum": ["available", "unavailable", "unverified", "blocked"]},
+    "supported_input_types": {"type": "array", "items": {"type": "string"}},
+    "resolved_version": {"type": ["string", "null"]},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": true
+}

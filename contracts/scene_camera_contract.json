@@ -1,0 +1,48 @@
+{
+  "schema_version": "0.1.0",
+  "coordinate_contract": {
+    "source_coordinate_system_required": true,
+    "source_units_required": true,
+    "blender_transform_required": true,
+    "transform_order": ["source_to_world", "world_to_blender"],
+    "handedness_and_axis_mapping_required": true
+  },
+  "scene_presets": [
+    {
+      "id": "continuous_chamber",
+      "required_roles": ["floor", "side_walls", "rear_context", "inlet_context"],
+      "rule": "Environment geometry must remain continuous and must not obscure data geometry."
+    },
+    {
+      "id": "field_overlay",
+      "required_roles": ["data_geometry", "legend", "units", "native_time", "field_semantics"],
+      "rule": "Overlay values and labels come from a validated product manifest."
+    },
+    {
+      "id": "gas_context",
+      "required_roles": ["method", "source_field", "derivation", "threshold", "limitations"],
+      "rule": "Gas context must be data-grounded; a derived complement is never represented as an independently solved gas field."
+    }
+  ],
+  "storyboard": {
+    "minimum_materially_distinct_takes": 3,
+    "required_take_types": ["axial_or_side_context", "oblique_structure", "section_or_field_context"],
+    "non_circular_motion_required": true,
+    "zoom_only_motion_forbidden": true,
+    "minimum_true_zoom_or_dolly_fraction": 0.2,
+    "camera_motion_unique_frames_per_second": 24,
+    "acceptance_checks": ["no_clipping", "target_retained", "outlet_not_visibly_truncated", "legend_readable", "native_time_disclosed"]
+  },
+  "time_mapping": {
+    "native_solver_times_only": true,
+    "interpolate_cfd_states": false,
+    "allowed_mapping": ["hold", "cut", "explicit_native_state_change"],
+    "camera_interpolation_allowed": true,
+    "required_disclosure": "Smooth camera motion does not imply interpolated or higher-resolution CFD time data."
+  },
+  "material_contract": {
+    "presets_are_data": true,
+    "roles": ["liquid_interface", "derived_gas_context", "section_plane", "streamline", "chamber", "background"],
+    "scientific_labels_override_aesthetic_names": true
+  }
+}

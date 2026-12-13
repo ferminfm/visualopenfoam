@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualopenfoam.local/schemas/blender_plan.schema.json",
+  "title": "VisualOpenFOAM Blender scene plan",
+  "type": "object",
+  "required": ["schema_version", "dry_run", "coordinate_transform", "scene", "takes", "native_time_mapping", "output_root", "command_argv"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "dry_run": {"const": true},
+    "coordinate_transform": {"type": "object"},
+    "scene": {"type": "object"},
+    "takes": {"type": "array", "minItems": 3, "items": {"type": "object"}},
+    "native_time_mapping": {"type": "object", "required": ["interpolate_cfd_states"], "properties": {"interpolate_cfd_states": {"const": false}}, "additionalProperties": true},
+    "output_root": {"type": "string"},
+    "command_argv": {"type": "array", "items": {"type": "string"}, "minItems": 1}
+  },
+  "additionalProperties": true
+}

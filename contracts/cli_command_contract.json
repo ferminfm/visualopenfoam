@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "status": "v0.1",
+  "console_command": "visualopenfoam",
+  "stdout_contract": "JSON only when --json is selected; human diagnostics go to stderr",
+  "non_interactive": true,
+  "commands": [
+    {"name": "doctor", "mode": "read_only", "purpose": "Inventory required and optional capabilities without installing or authenticating."},
+    {"name": "inspect-case", "mode": "read_only", "purpose": "Inventory input kind, native times, fields, regions, headers, and candidate backends."},
+    {"name": "residuals", "mode": "bounded_write", "purpose": "Extract time-stamped linear solver residuals as JSON or CSV."},
+    {"name": "manifest", "mode": "bounded_write", "purpose": "Write a deterministic case/time/field/provenance manifest outside the input tree."},
+    {"name": "plan-fields", "mode": "bounded_write", "purpose": "Write a no-execution phase-aware field and figure plan."},
+    {"name": "plan-blender", "mode": "bounded_write", "purpose": "Write a no-execution scene, camera, material, and native-time map."},
+    {"name": "render-blender", "mode": "dry_run_default", "purpose": "Write an argument-array Blender plan; execution unavailable in v0.1."},
+    {"name": "field-figures", "mode": "dry_run_default", "purpose": "Write a dry-run field plan. Execution unavailable in v0.1."},
+    {"name": "gallery", "mode": "bounded_write", "purpose": "Index existing generated assets without creating scientific content."},
+    {"name": "review-packet", "mode": "bounded_write", "purpose": "Write checksums, source semantics, caveats, commands, and inspection metadata."},
+    {"name": "schema", "mode": "read_only", "purpose": "List or print bundled versioned schemas."}
+  ],
+  "json_envelope_required": [
+    "schema_version",
+    "status",
+    "command",
+    "exit_code",
+    "inputs",
+    "outputs",
+    "backend",
+    "warnings",
+    "errors",
+    "provenance",
+    "side_effects"
+  ],
+  "exit_codes": {
+    "success": 0,
+    "usage_error": 2,
+    "validation_failure": 3,
+    "missing_backend": 4,
+    "unresolved_semantics": 5,
+    "unsafe_path": 6,
+    "overwrite_refused": 7,
+    "partial_review": 8,
+    "external_command_failed": 9,
+    "timeout": 10,
+    "not_implemented": 78
+  },
+  "error_code_prefix": "VOF-E-",
+  "safety_invariants": [
+    "No command invokes an OpenFOAM solver.",
+    "Planning commands never invoke external executables.",
+    "Render and field execution require explicit --execute.",
+    "Untrusted subprocess values remain individual argument-array elements.",
+    "Canonical inputs are read-only and outputs cannot alias or descend into them.",
+    "Overwrite is refused unless each generated target is explicitly bounded."
+  ]
+}

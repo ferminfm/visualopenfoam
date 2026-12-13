@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://visualopenfoam.local/schemas/case_manifest.schema.json",
+  "title": "VisualOpenFOAM case and exported-artifact manifest",
+  "type": "object",
+  "required": ["schema_version", "input_kind", "canonical_read_only", "times", "fields", "provenance"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "fixture_kind": {"type": "string"},
+    "physical_evidence": {"type": "boolean"},
+    "input_kind": {"enum": ["openfoam_case", "vtk_tree", "pvd", "vtu", "vtp", "manifest"]},
+    "canonical_read_only": {"const": true},
+    "times": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "meaning", "dimensions"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"enum": ["scalar", "vector", "tensor", "surface", "unknown"]},
+          "meaning": {"type": "string"},
+          "dimensions": {"type": "string"}
+        },
+        "additionalProperties": true
+      }
+    },
+    "provenance": {"type": "object"}
+  },
+  "additionalProperties": true
+}

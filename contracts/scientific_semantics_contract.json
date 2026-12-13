@@ -1,0 +1,61 @@
+{
+  "schema_version": "0.1.0",
+  "source": "docs/scientific_semantics.md",
+  "global_rule": "Field names alone never establish scientific meaning; unresolved semantics fail closed.",
+  "phase_fraction": {
+    "case_specific_field": "alpha.water",
+    "meaning": "liquid_volume_fraction",
+    "gas_complement": "1-alpha.water",
+    "gas_complement_kind": "derived_two_phase_complement_not_separately_solved",
+    "default_reproducibility_thresholds": {
+      "liquid_rich": "alpha.water >= 0.9",
+      "gas_rich": "alpha.water <= 0.1",
+      "interface_band": "0.1 < alpha.water < 0.9"
+    },
+    "thresholds_are_physical_boundaries": false
+  },
+  "velocity": {
+    "case_specific_field": "U",
+    "meaning": "mixture_velocity",
+    "allowed_labels": [
+      "mixture-velocity magnitude",
+      "mixture-velocity direction",
+      "mixture velocity conditioned on gas-rich cells",
+      "mixture velocity conditioned on liquid-rich cells",
+      "instantaneous mixture-velocity streamlines seeded in a named region"
+    ],
+    "forbidden_labels": ["gas velocity", "liquid velocity", "gas streamlines", "liquid streamlines", "particle trajectories", "pathlines"]
+  },
+  "interface": {
+    "case_specific_definition": "alpha.water = 0.5 iso-surface",
+    "label": "alpha.water=0.5 interface reconstruction",
+    "limitation": "A contour of a diffuse VOF field; visual smoothing adds no numerical resolution."
+  },
+  "pressure": {
+    "status": "blocked_until_case_specific_verification",
+    "required_before_use": ["dimensions", "reference_level", "gravity", "density_treatment", "conversion_convention"]
+  },
+  "derivatives": {
+    "vorticity_and_q_status": "conditional",
+    "required_before_use": ["gradient_scheme", "units", "noise_assessment", "threshold_or_resolution_sensitivity"],
+    "label_rule": "Identify derivatives as mixture-velocity derivatives."
+  },
+  "temporal": {
+    "native_times_only": true,
+    "minimum_representative_subset": 8,
+    "preferred_case_specific_count": 25,
+    "field_interpolation_allowed": false,
+    "stationarity_claim_allowed": false
+  },
+  "required_manifest_fields": [
+    "source_fields",
+    "calculation",
+    "units_or_units_gate",
+    "mask_plane_seed_or_iso_value",
+    "native_times",
+    "sampling_and_color_parameters",
+    "public_label",
+    "limitations",
+    "input_and_output_checksums"
+  ]
+}
